@@ -1,0 +1,1234 @@
+/* ============================================
+   CSS RESET & BASE STYLES
+   ============================================
+   - Removes default browser margins/padding
+   - Sets consistent box-sizing model
+   - Applies Poppins font globally
+============================================ */
+
+/* Universal selector reset
+   - margin: 0 - Removes default outer spacing
+   - padding: 0 - Removes default inner spacing
+   - box-sizing: border-box - Makes padding/border included in element's total width/height
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body element styles
+   - font-family: Poppins from Google Fonts, fallback to sans-serif
+   - background: Gradient from purple to cyan (135 degrees diagonal)
+   - min-height: 100vh - Ensures gradient covers full viewport height
+   - display: flex + justify-content + align-items - Centers content both horizontally and vertically
+   - font-family, line-height, overflow-x - Basic typography and layout settings
+*/
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #8B5CF6 0%, #06B6D4 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ============================================
+   ACCESSIBILITY UTILITY CLASS
+   ============================================
+   - Hides element visually but keeps it accessible for screen readers
+   - Used for labels that have icons instead of text
+============================================ */
+
+/* Visually hidden class
+   - position: absolute - Removes from normal document flow
+   - width/height: 1px - Makes it tiny but still exist for screen readers
+   - overflow: hidden - Hides any overflow content
+   - clip: rect(0,0,0,0) - Legacy method to clip the element
+   - clip-path: inset(50%) - Modern method to clip the element
+   - white-space: nowrap - Prevents text wrapping issues
+   - border: 0 - Removes any border
+*/
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================
+   MAIN CONTAINER STYLES
+   ============================================
+   - Wraps all content and centers it
+   - Sets max-width to control content width
+============================================ */
+
+/* Container wrapper
+   - width: 100% - Takes full width up to max-width
+   - max-width: 500px - Prevents content from becoming too wide on large screens
+   - text-align: center - Centers inline/block content within
+*/
+.container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+/* ============================================
+   LOGO STYLES
+   ============================================
+   - SVG logo with chain link icon and gradient
+   - Responsive sizing for different screens
+   - Hover effects for interactivity
+============================================ */
+
+/* Logo image
+   - max-width: 250px - Larger logo size
+   - height: auto - Maintains aspect ratio
+   - margin-bottom: Adds spacing below logo
+   - display: block - Block-level for centering
+   - margin-left/right: auto - Centers in container
+   - transition: Smooth animation for hover effects
+   - cursor: pointer - Shows hand cursor on hover
+*/
+.logo-img {
+    max-width: 250px;
+    height: auto;
+    margin-bottom: 30px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Logo hover effect
+   - transform: scale(1.1) - Zooms in slightly
+   - filter: brightness - Increases brightness for glow effect
+   - drop-shadow: Adds colored shadow on hover
+*/
+.logo-img:hover {
+    transform: scale(1.08);
+    filter: brightness(1.1) drop-shadow(0 10px 30px rgba(59, 130, 246, 0.4));
+}
+
+/* Responsive logo sizing - tablets
+   - Targets screens 768px and below
+   - Medium size for tablet screens
+*/
+@media (max-width: 768px) {
+    .logo-img {
+        max-width: 220px;
+    }
+}
+
+/* Responsive logo sizing - mobile phones
+   - Targets screens 480px and below
+   - Smaller size for mobile screens
+*/
+@media (max-width: 480px) {
+    .logo-img {
+        max-width: 180px;
+    }
+}
+
+/* ============================================
+   MAIN CARD STYLES
+   ============================================
+   - White background card containing the URL shortener
+   - Soft shadow and rounded corners for modern appearance
+============================================ */
+
+/* Card container
+   - background: White (#ffffff) for clean look
+   - padding: 30px - Inner spacing around content
+   - border-radius: 20px - Rounded corners (20px radius)
+   - box-shadow: Multi-layer shadow for depth effect
+     - First layer: Soft shadow, 30px blur, 50% opacity black
+     - Second layer: Deeper shadow, 60px blur, 40% opacity black
+   - width: 100% - Takes full container width
+   - margin-bottom: Spacing below card
+*/
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.1),
+        0 20px 60px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+/* Responsive card padding
+   - Reduces padding on mobile devices
+*/
+@media (max-width: 480px) {
+    .card {
+        padding: 20px;
+    }
+}
+
+/* ============================================
+   FORM STYLES
+   ============================================
+   - Layout for input field and button
+   - Uses flexbox for alignment
+============================================ */
+
+/* Form container
+   - display: flex - Enables flexbox layout
+   - flex-direction: column - Stacks items vertically
+   - gap: 15px - Space between form elements
+*/
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Input group wrapper
+   - width: 100% - Takes full form width
+*/
+.input-group {
+    width: 100%;
+}
+
+/* URL Input field
+   - width: 100% - Full width of container
+   - padding: 16px - Inner spacing for comfortable typing
+   - font-size: 16px - Readable text size
+   - font-family: Inherits from body (Poppins)
+   - border: 2px solid light gray - Subtle border
+   - border-radius: 12px - Rounded corners
+   - outline: none - Removes default focus outline (custom styling applied)
+   - transition: 0.3s - Smooth animation for all transitions
+   - background: white with slight gray tint
+*/
+.url-input {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+/* Input field focus state
+   - border-color: Purple (#8B5CF6) - Matches brand color
+   - box-shadow: 0 0 0 4px purple with low opacity - Glowing effect
+   - background: Pure white - Clean look when focused
+*/
+.url-input:focus {
+    border-color: #8B5CF6;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+    background: #ffffff;
+}
+
+/* Input field error state (added by JavaScript)
+   - border-color: Red (#ef4444) - Error indicator
+   - box-shadow: Red glow effect - Draws attention to error
+*/
+.url-input.error {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+/* Placeholder text styling
+   - color: Gray (#9ca3af) - Subtle hint text
+   - font-style: italic - Different from input text
+*/
+.url-input::placeholder {
+    color: #9ca3af;
+    font-style: italic;
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================
+   - Primary action button (Shorten URL)
+   - Gradient background with hover effects
+============================================ */
+
+/* Primary shorten button
+   - width: 100% - Full width
+   - padding: 16px vertical, automatic horizontal
+   - font-size: 16px, bold weight
+   - font-family: Inherits Poppins
+   - background: Purple gradient - Matches brand
+   - color: White - High contrast text
+   - border: none - No border (gradient background)
+   - border-radius: 12px - Rounded corners matching input
+   - cursor: pointer - Hand cursor on hover
+   - transition: 0.3s - Smooth hover animations
+   - position: relative - For positioning spinner
+   - overflow: hidden - Contains spinner within button
+*/
+.btn-shorten {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button hover state
+   - transform: scale(1.02) - Slight zoom effect
+   - box-shadow: Larger shadow - Lifts button from surface
+*/
+.btn-shorten:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+}
+
+/* Button active/click state
+   - transform: scale(0.98) - Slight shrink on click
+   - Provides tactile feedback
+*/
+.btn-shorten:active {
+    transform: scale(0.98);
+}
+
+/* Button disabled state (during loading)
+   - opacity: 0.7 - Faded appearance
+   - cursor: not-allowed - Shows unavailable cursor
+   - pointer-events: none - Prevents clicking
+*/
+.btn-shorten:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Button text span
+   - display: inline-block - Allows transformation
+   - transition: 0.3s - Smooth opacity change
+*/
+.btn-shorten .btn-text {
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+/* Hide button text when loading (spinner shown instead)
+   - opacity: 0 - Makes text invisible
+   - transform: translateY - Moves text up (creates smooth hide effect)
+*/
+.btn-shorten.loading .btn-text {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+/* ============================================
+   LOADING SPINNER
+   ============================================
+   - Animated spinner shown during URL shortening
+   - Only visible when button has "loading" class
+============================================ */
+
+/* Spinner element
+   - position: absolute - Centers within button
+   - top/left: 50% - Centers both horizontally and vertically
+   - transform: translate(-50%, -50%) - Perfect centering
+   - width/height: 24px - Size of spinner
+   - border: 3px solid transparent - Creates ring effect
+   - border-top-color: White - Shows animated portion
+   - border-radius: 50% - Makes it circular
+   - opacity: 0 - Hidden by default
+   - visibility: hidden - Not visible by default
+*/
+.spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border: 3px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Spinner visible state (when button has loading class)
+   - opacity: 1 - Makes spinner visible
+   - visibility: visible - Shows element
+   - animation: spin 1s linear infinite - Rotating animation
+*/
+.btn-shorten.loading .spinner {
+    opacity: 1;
+    visibility: visible;
+    animation: spin 1s linear infinite;
+}
+
+/* Spinner animation keyframes
+   - from: 0 degrees rotation
+   - to: 360 degrees (full rotation)
+   - Used by animation property above
+*/
+@keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ============================================
+   ERROR MESSAGE STYLES
+   ============================================
+   - Red error message displayed below form
+   - Includes shake animation for attention
+============================================ */
+
+/* Error message container
+   - display: none - Hidden by default
+   - padding: 12px - Inner spacing
+   - background: Light red (#fef2f2) - Error background
+   - border: 1px solid red (#fecaca) - Error border
+   - border-radius: 8px - Rounded corners
+   - color: Dark red (#991b1b) - Error text color
+   - font-size: 14px - Smaller than main text
+   - margin-top: 10px - Space above error
+   - animation: shake 0.3s - Attention-grabbing shake
+*/
+.error-message {
+    display: none;
+    padding: 12px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #991b1b;
+    font-size: 14px;
+    margin-top: 10px;
+    animation: shake 0.3s ease-in-out;
+}
+
+/* Error message visible state
+   - display: block - Shows element
+*/
+.error-message.show {
+    display: block;
+}
+
+/* Shake animation keyframes
+   - Moves element left and right rapidly
+   - 0%: Center
+   - 25%: 5px left
+   - 50%: 5px right
+   - 75%: 5px left
+   - 100%: Center
+   - animation-duration: 0.3s - Total animation time
+   - animation-timing-function: ease-in-out - Smooth acceleration/deceleration
+*/
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+/* ============================================
+   RESULT CONTAINER STYLES
+   ============================================
+   - Displayed after successful URL shortening
+   - Shows shortened URL with copy functionality
+   - Fade-in animation on appearance
+============================================ */
+
+/* Result container
+   - display: none - Hidden by default
+   - margin-top: 20px - Space above result
+   - padding: 20px - Inner spacing
+   - background: Light gray (#f3f4f6) - Subtle background
+   - border-radius: 12px - Rounded corners
+   - animation: fadeIn 0.4s - Smooth entrance animation
+*/
+.result-container {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: #f3f4f6;
+    border-radius: 12px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Result container visible state
+   - display: block - Shows element
+*/
+.result-container.show {
+    display: block;
+}
+
+/* Fade-in animation keyframes
+   - opacity: 0→1 - Fades from invisible to visible
+   - transform: translateY(-10px→0) - Slides up from slightly above
+   - duration: 0.4s
+   - timing: ease-out - Deceleration curve
+*/
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Result label
+   - font-size: 14px - Smaller text
+   - color: Gray (#6b7280) - Subtle text color
+   - margin-bottom: 8px - Space below label
+*/
+.result-label {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+/* Result URL text
+   - display: block - Block-level element
+   - font-size: 18px - Larger text for emphasis
+   - font-weight: 600 - Bold for visibility
+   - color: Purple (#7C3AED) - Brand color
+   - word-break: break-all - Wraps long URLs properly
+   - margin-bottom: 15px - Space below URL
+*/
+.result-url {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    color: #7C3AED;
+    word-break: break-all;
+    margin-bottom: 15px;
+}
+
+/* ============================================
+   COPY BUTTON STYLES
+   ============================================
+   - Green button for copying short URL
+   - Success state shows "Copied!" text
+============================================ */
+
+/* Copy button
+   - padding: 10px 20px - Comfortable click target
+   - font-size: 14px, bold
+   - background: Green (#10b981) - Success color
+   - color: White - High contrast
+   - border: none - No border
+   - border-radius: 8px - Rounded corners
+   - cursor: pointer - Hand cursor
+   - transition: all 0.3s - Smooth effects
+   - width: 100% - Full width
+*/
+.btn-copy {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+/* Copy button hover state
+   - background: Darker green (#059669) - Darkens on hover
+   - transform: translateY(-2px) - Slight lift
+   - box-shadow: Green shadow - Glows on hover
+*/
+.btn-copy:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+/* Copy button active state
+   - transform: translateY(0) - Returns to normal
+*/
+.btn-copy:active {
+    transform: translateY(0);
+}
+
+/* Copy button success state (added by JavaScript)
+   - background: Darker green (#047857) - Even darker green
+   - Scale effect for feedback
+*/
+.btn-copy.copied {
+    background: #047857;
+    transform: scale(1.02);
+}
+
+/* Copy text (default state)
+   - display: inline - Shown by default
+*/
+.btn-copy .copy-text {
+    display: inline;
+}
+
+/* Copied text (success state)
+   - display: none - Hidden by default
+   - Shown when button has "copied" class
+*/
+.btn-copy .copied-text {
+    display: none;
+}
+
+/* Show copied text when button is copied
+   - display: inline - Makes it visible
+*/
+.btn-copy.copied .copy-text {
+    display: none;
+}
+
+/* Hide original text when copied
+   - display: none - Hides default text
+*/
+.btn-copy.copied .copied-text {
+    display: inline;
+}
+
+/* ============================================
+   RESULT BUTTON GROUP STYLES
+   ============================================
+   - Container for copy and QR buttons in result section
+   - Horizontal layout with gap between buttons
+============================================ */
+
+/* Result buttons container
+   - display: flex - Horizontal layout
+   - gap: 10px - Space between buttons
+   - margin-top: 15px - Space above buttons
+*/
+.result-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Result button (copy)
+   - flex: 1 - Equal width with QR button
+*/
+.result-buttons .btn-copy {
+    flex: 1;
+}
+
+/* Result QR button
+   - flex: 1 - Equal width with copy button
+   - background: Blue (#3B82F6) - Different from copy button
+   - transition: Smooth hover effects
+*/
+.result-buttons .btn-qr {
+    flex: 1;
+    background: #3B82F6;
+}
+
+/* Result QR button hover state
+   - background: Darker blue (#2563EB) - Darkens on hover
+   - transform: translateY(-2px) - Slight lift
+   - box-shadow: Blue glow - Glows on hover
+*/
+.result-buttons .btn-qr:hover {
+    background: #2563EB;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+}
+
+/* Result QR button active state
+   - transform: translateY(0) - Returns to normal
+*/
+.result-buttons .btn-qr:active {
+    transform: translateY(0);
+}
+
+/* Mobile responsive for result buttons
+   - Stack buttons vertically on very small screens
+*/
+@media (max-width: 400px) {
+    .result-buttons {
+        flex-direction: column;
+    }
+}
+
+/* ============================================
+   HISTORY SECTION STYLES
+   ============================================
+   - Section showing recent shortened URLs
+   - Persisted from localStorage
+============================================ */
+
+/* History section container
+   - background: Semi-transparent white
+   - padding: 25px - Inner spacing
+   - border-radius: 20px - Matches main card
+   - box-shadow: Subtle shadow for depth
+   - width: 100% - Full container width
+   - margin-top: 30px - Space above history section
+*/
+.history-section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    margin-top: 30px;
+}
+
+/* History section title
+   - font-size: 1.2rem - Slightly larger than body text
+   - font-weight: 600 - Bold for emphasis
+   - color: #374151 - Dark gray text
+   - margin-bottom: 15px - Space below title
+*/
+.history-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 15px;
+}
+
+/* History list (unordered list)
+   - list-style: none - Removes bullet points
+   - padding: 0 - No extra padding
+   - margin: 0 - No extra margin
+*/
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Individual history item
+   - display: flex - Horizontal layout
+   - align-items: center - Vertical centering
+   - justify-content: space-between - Items at ends
+   - padding: 12px - Inner spacing
+   - background: #f9fafb - Light gray background
+   - border-radius: 10px - Rounded corners
+   - margin-bottom: 10px - Space between items
+   - flex-wrap: wrap - Wrap on small screens
+   - gap: 10px - Space between flex items
+*/
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background: #f9fafb;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Remove margin from last history item
+   - margin-bottom: 0 - No space below last item
+*/
+.history-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Original URL in history (truncated)
+   - flex: 1 - Takes remaining space
+   - font-size: 13px - Smaller text
+   - color: #6b7280 - Gray text
+   - white-space: nowrap - Keep on one line
+   - overflow: hidden - Hide overflow
+   - text-overflow: ellipsis - Show "..." for truncated text
+   - min-width: 0 - Allows text truncation
+*/
+.history-original {
+    flex: 1;
+    font-size: 13px;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    display: none; /* Hidden on mobile, shown on larger screens */
+}
+
+/* Show original URL on larger screens */
+@media (min-width: 600px) {
+    .history-original {
+        display: block;
+    }
+}
+
+/* Short URL in history
+   - flex: 1 - Takes remaining space
+   - font-size: 14px - Readable size
+   - font-weight: 600 - Bold for emphasis
+   - color: #7C3AED - Brand purple color
+   - white-space: nowrap - Keep on one line
+*/
+.history-short {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: #7C3AED;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Copy button for history items
+   - padding: 6px 12px - Smaller than main copy button
+   - font-size: 12px - Smaller text
+   - background: #8B5CF6 - Purple brand color
+   - color: White - High contrast
+   - border: none - No border
+   - border-radius: 6px - Slightly rounded
+   - cursor: pointer - Hand cursor
+   - transition: all 0.2s - Faster transitions
+   - white-space: nowrap - Don't wrap text
+   - flex-shrink: 0 - Don't shrink the button
+*/
+.btn-history-copy {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    background: #8B5CF6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* History copy button hover state
+   - background: Darker purple (#7C3AED) - Darkens on hover
+*/
+.btn-history-copy:hover {
+    background: #7C3AED;
+}
+
+/* History copy button success state
+   - background: Green (#10b981) - Shows success color
+*/
+.btn-history-copy.copied {
+    background: #10b981;
+}
+
+/* Empty state message
+   - font-size: 14px - Readable text
+   - color: #9ca3af - Gray placeholder color
+   - font-style: italic - Different style
+   - text-align: center - Centered text
+*/
+.history-empty {
+    font-size: 14px;
+    color: #9ca3af;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ============================================
+   TOAST NOTIFICATION STYLES
+   ============================================
+   - Popup notification for "Copied!" feedback
+   - Fixed position at bottom of screen
+   - Animated entrance and exit
+============================================ */
+
+/* Toast container
+   - position: fixed - Stays in place while scrolling
+   - bottom: 30px - 30px from bottom of screen
+   - left: 50% - Center horizontally
+   - transform: translateX(-50%) - Perfect horizontal centering
+   - background: Green (#10b981) - Success color
+   - color: White - High contrast text
+   - padding: 15px 25px - Inner spacing
+   - border-radius: 10px - Rounded corners
+   - box-shadow: Multi-layer shadow for floating effect
+   - z-index: 1000 - Above all other content
+   - opacity: 0 - Hidden by default
+   - visibility: hidden - Not visible by default
+   - transition: all 0.3s - Smooth show/hide animations
+*/
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #10b981;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Toast visible state
+   - opacity: 1 - Fully visible
+   - visibility: visible - Shows element
+   - transform: translateX(-50%) translateY(0) - Slides up from bottom
+*/
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Toast icon
+   - margin-right: 8px - Space between icon and text
+   - font-size: 18px - Icon size
+*/
+.toast-icon {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+/* Toast message text
+   - font-weight: 500 - Medium weight
+   - font-size: 14px - Readable size
+*/
+.toast-message {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================
+   - Mobile-first responsive adjustments
+   - Breakpoints for different screen sizes
+============================================ */
+
+/* Mobile-responsive history items
+   - flex-direction: column - Stack items vertically
+   - align-items: flex-start - Align to left
+   - justify-content: flex-start - Align to top
+   - Targets screens 480px and below
+*/
+@media (max-width: 480px) {
+    .history-item {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+    
+    /* Make copy button full width on mobile */
+    .btn-history-copy {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Tablet-responsive adjustments
+   - Targets screens between 481px and 768px
+   - Minor spacing adjustments
+*/
+@media (min-width: 481px) and (max-width: 768px) {
+    /* Add extra space on tablets if needed */
+    .container {
+        max-width: 450px;
+    }
+}
+
+/* Large desktop screens
+   - Targets screens wider than 768px
+   - Slight adjustments for larger displays
+*/
+@media (min-width: 769px) {
+    /* Ensure maximum width doesn't get too wide */
+    .container {
+        max-width: 500px;
+    }
+}
+
+/* ============================================
+   QR CODE BUTTON STYLES
+   ============================================
+   - Button to generate QR code for URL
+   - Appears beside copy button in history items
+============================================ */
+
+/* QR code button
+   - padding: 6px 12px - Comfortable click target
+   - font-size: 12px - Smaller text
+   - background: #3B82F6 - Blue color
+   - color: White - High contrast
+   - border: none - No border
+   - border-radius: 6px - Slightly rounded
+   - cursor: pointer - Hand cursor
+   - transition: all 0.2s - Smooth effects
+   - white-space: nowrap - Don't wrap text
+   - flex-shrink: 0 - Don't shrink the button
+   - margin-left: 8px - Space from copy button
+*/
+.btn-qr-code {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    background: #3B82F6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+/* QR code button hover state
+   - background: Darker blue (#2563EB) - Darkens on hover
+*/
+.btn-qr-code:hover {
+    background: #2563EB;
+}
+
+/* ============================================
+   QR CODE MODAL STYLES
+   ============================================
+   - Popup modal for displaying QR code
+   - Centered overlay with semi-transparent background
+============================================ */
+
+/* QR Modal overlay
+   - position: fixed - Stays in place while scrolling
+   - top/left: 0 - Covers entire screen
+   - width/height: 100% - Full screen coverage
+   - background: rgba(0, 0, 0, 0.5) - Semi-transparent black
+   - display: none - Hidden by default
+   - justify-content/align-items: center - Centers content
+   - z-index: 2000 - Above toast and other content
+   - opacity: 0 - Hidden state for animation
+   - transition: opacity 0.3s - Smooth fade animation
+*/
+.qr-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* QR Modal visible state
+   - display: flex - Shows modal
+   - opacity: 1 - Fully visible
+*/
+.qr-modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+/* QR Modal content box
+   - background: White - Clean background
+   - padding: 30px - Inner spacing
+   - border-radius: 20px - Rounded corners
+   - box-shadow: Large shadow for depth
+   - max-width: 350px - Limits width
+   - width: 90% - Responsive width
+   - text-align: center - Centers content
+   - position: relative - For close button positioning
+   - transform: scale(0.8) - Starts smaller for animation
+   - transition: transform 0.3s - Smooth scale animation
+*/
+.qr-modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 350px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+/* QR Modal visible state content
+   - transform: scale(1) - Full size when shown
+*/
+.qr-modal.show .qr-modal-content {
+    transform: scale(1);
+}
+
+/* QR Modal close button
+   - position: absolute - Positioned in corner
+   - top: 15px - 15px from top
+   - right: 15px - 15px from right
+   - width/height: 30px - Clickable size
+   - background: #e5e7eb - Light gray
+   - border: none - No border
+   - border-radius: 50% - Circular
+   - font-size: 20px - X symbol size
+   - cursor: pointer - Hand cursor
+   - color: #6b7280 - Gray color
+   - transition: all 0.2s - Smooth hover effects
+   - line-height: 1 - Centers the X
+*/
+.qr-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 30px;
+    height: 30px;
+    background: #e5e7eb;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: all 0.2s ease;
+    line-height: 1;
+}
+
+/* QR close button hover state
+   - background: #d1d5db - Darker gray
+   - color: #374151 - Darker text
+*/
+.qr-close:hover {
+    background: #d1d5db;
+    color: #374151;
+}
+
+/* QR Modal title
+   - font-size: 1.3rem - Larger than body text
+   - font-weight: 600 - Bold
+   - color: #1f2937 - Dark gray
+   - margin-bottom: 20px - Space below title
+*/
+.qr-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 20px;
+}
+
+/* QR Code container
+   - display: inline-block - Centers in modal
+   - padding: 15px - Space around QR code
+   - background: white - White background for QR
+   - border-radius: 12px - Rounded corners
+   - box-shadow: Subtle shadow - Makes QR stand out
+   - margin-bottom: 15px - Space below QR code
+*/
+.qr-code {
+    display: inline-block;
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 15px;
+}
+
+/* QR Code image styling
+   - display: block - Block-level
+   - width: 200px - Fixed width for QR code
+   - height: auto - Maintains aspect ratio
+*/
+.qr-code img,
+.qr-code canvas {
+    display: block;
+    width: 200px;
+    height: 200px;
+}
+
+/* QR URL text in modal
+   - font-size: 14px - Readable text
+   - color: #6b7280 - Gray text
+   - word-break: break-all - Wraps long URLs
+   - margin-bottom: 20px - Space below URL
+*/
+.qr-url {
+    font-size: 14px;
+    color: #6b7280;
+    word-break: break-all;
+    margin-bottom: 20px;
+}
+
+/* Download QR button
+   - display: inline-block - Inline button
+   - padding: 12px 24px - Comfortable click target
+   - font-size: 14px - Readable text
+   - font-weight: 600 - Bold text
+   - font-family: Poppins - Matches design
+   - background: #10b981 - Green background
+   - color: white - White text
+   - border: none - No border
+   - border-radius: 10px - Rounded corners
+   - text-decoration: none - No underline
+   - cursor: pointer - Hand cursor
+   - transition: all 0.3s - Smooth effects
+*/
+.btn-download-qr {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Download QR button hover state
+   - background: Darker green (#059669) - Darkens on hover
+   - transform: translateY(-2px) - Slight lift
+   - box-shadow: Green glow - Glows on hover
+*/
+.btn-download-qr:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+/* Mobile responsive for QR modal
+   - Adjusts padding and sizing for small screens
+*/
+@media (max-width: 480px) {
+    .qr-modal-content {
+        padding: 20px;
+    }
+    
+    .qr-code img,
+    .qr-code canvas {
+        width: 160px;
+        height: 160px;
+    }
+}

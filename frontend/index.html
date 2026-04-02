@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ============================================
+         META INFORMATION
+         ============================================
+         - charset: UTF-8 encoding for special characters
+         - viewport: Ensures proper scaling on mobile devices
+         - title: Browser tab text
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkShrink - Free URL Shortener</title>
+    
+    <!-- ============================================
+         EXTERNAL RESOURCES
+         ============================================
+         - Google Fonts: Poppins font family (weights 400, 600, 700)
+           Used for modern, clean typography throughout the app
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ============================================
+         STYLESHEET
+         ============================================
+         - style.css: Contains all styling, animations, and responsive design
+    -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- ============================================
+         FAVICON
+         ============================================
+         - Small icon shown in browser tab
+         - Chain link icon with gradient background
+    -->
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    
+    <!-- ============================================
+         QR CODE LIBRARY
+         ============================================
+         - QRCode.js library for generating scannable QR codes
+         - CDN hosted, lightweight, and reliable
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- ============================================
+         MAIN CONTAINER
+         ============================================
+         - Wrapper for all content, centers everything vertically and horizontally
+         - Uses flexbox for perfect centering on any screen size
+    -->
+    <div class="container">
+        
+        <!-- ============================================
+             LOGO SECTION
+             ============================================
+             - SVG logo with chain link icon and brand name
+             - Purple to cyan gradient effect
+             - Responsive sizing
+        -->
+         <img src="assets/logo.svg" alt="LinkShrink Logo" class="logo-img">
+        
+        <!-- ============================================
+             MAIN CARD
+             ============================================
+             - White background card containing the URL shortener form
+             - Soft shadow for depth and modern appearance
+             - Rounded corners (20px) for friendly UI
+        -->
+        <div class="card">
+            
+            <!-- ============================================
+                 FORM SECTION
+                 ============================================
+                 - Contains the URL input field and shorten button
+                 - Form prevents default submission (handled by JavaScript)
+            -->
+            <form id="urlForm" class="form">
+                
+                <!-- Input Field Group
+                     - Wraps label, input, and optional helper text
+                -->
+                <div class="input-group">
+                    <!-- Label for accessibility (screen readers) -->
+                    <label for="urlInput" class="visually-hidden">Enter your long URL</label>
+                    
+                    <!-- URL Input Field
+                         - type="url": Browser validation for URL format
+                         - required: Prevents empty submission
+                         - placeholder: Helpful hint text for users
+                         - autocomplete: Off to prevent browser suggestions
+                    -->
+                    <input 
+                        type="url" 
+                        id="urlInput" 
+                        class="url-input" 
+                        placeholder="Paste your long URL here..." 
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                
+                <!-- Submit Button
+                     - Gradient background for visual appeal
+                     - Loading state shown when processing
+                -->
+                <button type="submit" class="btn-shorten" id="shortenBtn">
+                    <span class="btn-text">Shorten URL</span>
+                    <!-- Spinner Icon (hidden by default, shown during loading) -->
+                    <span class="spinner" id="spinner"></span>
+                </button>
+            </form>
+            
+            <!-- ============================================
+                 ERROR MESSAGE CONTAINER
+                 ============================================
+                 - Hidden by default
+                 - Shown when URL validation fails
+                 - Red styling to indicate error state
+            -->
+            <div class="error-message" id="errorMessage">
+                <!-- Error icon + text inserted by JavaScript -->
+            </div>
+            
+            <!-- ============================================
+                 RESULT CONTAINER
+                 ============================================
+                 - Hidden by default (displayed after successful shortening)
+                 - Shows the generated short URL with copy functionality
+                 - Fade-in animation when appearing
+            -->
+            <div class="result-container" id="resultContainer">
+                <!-- Label for the result -->
+                <p class="result-label">Your shortened URL:</p>
+                
+                <!-- Short URL Display
+                     - Shows the generated short URL
+                     - Selectable for easy copying
+                -->
+                <div class="result-url" id="resultUrl">
+                    <!-- Short URL inserted here by JavaScript -->
+                </div>
+                
+                <!-- Button Group for Copy and QR -->
+                <div class="result-buttons">
+                    <!-- Copy Button
+                         - Copies short URL to clipboard
+                         - Shows "Copied!" feedback on success
+                    -->
+                    <button class="btn-copy" id="copyBtn">
+                        <span class="copy-text">📋 Copy</span>
+                        <span class="copied-text" style="display: none;">✓ Copied!</span>
+                    </button>
+                    
+                    <!-- QR Code Button
+                         - Opens modal with QR code for short URL
+                    -->
+                    <button class="btn-copy btn-qr" id="resultQrBtn">
+                        <span>📱 QR Code</span>
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+        <!-- End of main card -->
+        
+        <!-- ============================================
+             HISTORY SECTION
+             ============================================
+             - Shows last 5 shortened URLs
+             - Persisted in localStorage (survives page reload)
+             - Each item has its own copy button
+        -->
+        <div class="history-section" id="historySection">
+            <!-- Section Title -->
+            <h2 class="history-title">Recent URLs</h2>
+            
+            <!-- History List Container
+                 - Unordered list that holds history items
+                 - Items added by JavaScript from localStorage
+            -->
+            <ul class="history-list" id="historyList">
+                <!-- History items inserted by JavaScript -->
+                <!-- Each item structure: -->
+                <!-- <li class="history-item"> -->
+                <!--   <span class="history-original">original url...</span> -->
+                <!--   <span class="history-short">short.url</span> -->
+                <!--   <button class="btn-history-copy">Copy</button> -->
+                <!-- </li> -->
+            </ul>
+            
+            <!-- Empty State Message
+                 - Shown when no history exists
+            -->
+            <p class="history-empty" id="historyEmpty">
+                No URLs shortened yet. Try one above!
+            </p>
+        </div>
+        
+    </div>
+    <!-- End of main container -->
+    
+    <!-- ============================================
+         TOAST NOTIFICATION
+         ============================================
+         - Fixed position at bottom of screen
+         - Shows "Copied!" message when URL is copied
+         - Auto-hides after 2 seconds
+         - Animated slide-up entrance, slide-down exit
+    -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message">Copied to clipboard!</span>
+    </div>
+    
+    <!-- ============================================
+         QR CODE MODAL
+         ============================================
+         - Popup modal to display QR code for URL
+         - Shows when user clicks QR button
+         - Contains QR code image and download option
+    -->
+    <div class="qr-modal" id="qrModal">
+        <div class="qr-modal-content">
+            <!-- Close button -->
+            <button class="qr-close" id="qrClose">&times;</button>
+            
+            <!-- Modal title -->
+            <h3 class="qr-title">Scan QR Code</h3>
+            
+            <!-- QR Code container -->
+            <div class="qr-code" id="qrCode"></div>
+            
+            <!-- Short URL display in modal -->
+            <p class="qr-url" id="qrUrl"></p>
+            
+            <!-- Download QR button -->
+            <a class="btn-download-qr" id="downloadQr" download="qrcode.png">
+                📥 Download QR Code
+            </a>
+        </div>
+    </div>
+    
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================
+         - Placed at end for faster initial page render
+         - Contains all form handling, URL shortening logic, and localStorage management
+    -->
+    <script src="js/script.js"></script>
+</body>
+</html>
