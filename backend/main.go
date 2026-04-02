@@ -25,6 +25,7 @@ import (
 	"math/rand"
 	"net/http"
 	"net/url"
+	"os"
 	"strings"
 	"sync"
 	"time"
@@ -56,12 +57,26 @@ type URLStore struct {
 // Global URL store instance
 var store *URLStore
 
-// Base URL for shortened links (update this to your domain in production)
-var baseURL = "http://localhost:8080"
-
 /* ============================================
    HELPER FUNCTIONS
    ============================================ */
+
+func getEnv(key, defaultValue string) string {
+	if value := os.Getenv(key); value != "" {
+		return value
+	}
+	return defaultValue
+}
+
+func getBaseURL(r *http.Request) string {
+	scheme := "http"
+	if r.TLS != nil {
+		scheme = "https"
+	} else if proto := r.Header.Get("X-Forwarded-Proto"); proto != "" {
+		scheme = proto
+	}
+	return fmt.Sprintf("%s://%s", scheme, r.Host)
+}
 
 // init function runs before main
 // Initializes the URL store and seeds random number generator
@@ -259,8 +274,8 @@ func handleShorten(w http.ResponseWriter, r *http.Request) {
 	store.urls[shortCode] = newURL
 	store.mu.Unlock()
 
-	// Create full short URL
-	shortURL := fmt.Sprintf("%s/%s", baseURL, shortCode)
+	// Create full short URL using request host
+	shortURL := fmt.Sprintf("%s/%s", getBaseURL(r), shortCode)
 
 	// Send JSON response
 	w.Header().Set("Content-Type", "application/json")
@@ -374,7 +389,7 @@ func handleRedirect(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, urlData.OriginalURL, http.StatusFound)
 
 	// Log the redirect (optional)
-	fmt.Printf("Redirected: %s/%s -> %s\n", baseURL, shortCode, urlData.OriginalURL)
+	fmt.Printf("Redirected: %s/%s -> %s\n", getBaseURL(r), shortCode, urlData.OriginalURL)
 }
 
 // handleHome serves the frontend HTML file
@@ -457,8 +472,8 @@ func main() {
 	http.HandleFunc("/api/", handlerAPI)
 
 	// Server address
-	addr := ":8080"
-	fmt.Println("  Server running at: http://localhost:8080")
+	addr := getEnv("ADDR", ":8080")
+	fmt.Println("  Server running at:", addr)
 	fmt.Println("================================================")
 	fmt.Println()
 
